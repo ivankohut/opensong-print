@@ -47,12 +47,12 @@ my-songs/
 ├── song1          # OpenSong XML files (no extension expected)
 ├── song2
 └── html/
-    ├── index.html # hymnbook index: song number – title, sorted by number
+    ├── index.html # hymnbook index: song title (hymn number), sorted by title
     ├── song1.html
     ├── song2.html
     ├── song.css   # shared stylesheet linked by the generated pages
     ├── fit-to-page.js # script that fits the print font size to one page
-    └── all.html   # all songs together - useful for full-text search using browser's "Find" feature
+    └── all.html   # all songs, sorted by title - useful for full-text search using browser's "Find" feature
 ```
 
 Open `html/index.html` in a browser, enable chord space if needed, and print.
@@ -76,8 +76,8 @@ The index also links to `all.html`, which contains all songs on one page for ful
 - Lines starting with `.` are ignored.
 - Chords (written above the lyrics in OpenSong files) are not rendered, but space is reserved
   above the first verse line so chords can be added by hand. This can be toggled on the printed page.
-- The hymn number (`hymn_number`) and title (`title`) are shown in the page header, and the songs
-  are sorted by number in the index.
+- The title (`title`) and hymn number (`hymn_number`) are shown as "title (number)" in the index and
+  all-songs headings. Both pages are sorted by title using Slovak collation.
 
 ## Tests
 

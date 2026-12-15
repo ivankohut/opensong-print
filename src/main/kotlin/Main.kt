@@ -4,6 +4,8 @@ import org.w3c.dom.Element
 import java.io.File
 import java.lang.Integer.parseInt
 import java.nio.file.Path
+import java.text.Collator
+import java.util.Locale
 import java.util.Map.entry
 import java.util.function.Function
 import javax.xml.parsers.DocumentBuilderFactory
@@ -27,6 +29,11 @@ const val SONG_CSS_FILE = "song.css"
 
 fun loadResource(name: String): String =
     requireNotNull(object {}.javaClass.getResourceAsStream("/$name")).bufferedReader(Charsets.UTF_8).readText()
+
+private val songTitleCollator = Collator.getInstance(Locale("sk")).apply { strength = Collator.SECONDARY }
+
+private fun <T> bySongTitle(name: (T) -> String, number: (T) -> Int): Comparator<T> =
+    compareBy(songTitleCollator, name).thenBy(number)
 
 class DirFiles(private val path: Path) : Iterable<Map.Entry<String, String>> {
     override fun iterator(): Iterator<Map.Entry<String, String>> {
@@ -71,8 +78,8 @@ class HtmlHymnbook(
     })
 
     override fun iterator(): Iterator<Map.Entry<String, String>> {
-        val listItems = htmlSongs.sortedBy { it.number }
-            .joinToString("\n") { "  <li><a href=\"${it.filename}\">${it.number} - ${it.name}</a></li>" }
+        val listItems = htmlSongs.sortedWith(bySongTitle({ it.name }, { it.number }))
+            .joinToString("\n") { "  <li><a href=\"${it.filename}\">${it.name} (${it.number})</a></li>" }
         val title = "Spevník „${name}“"
         return htmlSongs
             .map { song -> entry(song.filename, song.content) }
@@ -97,9 +104,11 @@ $listItems
 class HtmlAllSongs(private val name: String, private val songs: Iterable<Song>) {
     override fun toString(): String {
         val title = "Spevník „${name}“"
-        val body = "<h1>${title}</h1>\n" + songs.sortedBy { it.number() }.joinToString("") { song ->
+        val body = "<h1>${title}</h1>\n" + songs
+            .sortedWith(bySongTitle({ it.name() }, { it.number() }))
+            .joinToString("") { song ->
             """
-<h2>č. ${song.number()} - ${song.name()}</h2>
+<h2>${song.name()} (${song.number()})</h2>
 ${song.lyrics().joinToString("") { section -> HtmlSectionAll(section).toString() }}
 """.trimIndent()
         }

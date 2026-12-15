@@ -7,12 +7,12 @@ import sk.ivankohut.Song
 class HtmlAllSongsTest {
 
     @Test
-    fun `contains songs sorted by number with headings and lyrics`() {
+    fun `contains songs sorted by song title with headings and lyrics`() {
         val sut = HtmlAllSongs(
             "name", listOf(
                 object : Song {
                     override fun name(): String = "Second Song"
-                    override fun number(): Int = 2
+                    override fun number(): Int = 1
                     override fun lyrics(): Iterable<Section> = listOf(object : Section {
                         override val type: Section.Type = Section.Type.CHORUS
                         override val number: Int? = null
@@ -21,7 +21,7 @@ class HtmlAllSongsTest {
                 },
                 object : Song {
                     override fun name(): String = "First Song"
-                    override fun number(): Int = 1
+                    override fun number(): Int = 2
                     override fun lyrics(): Iterable<Section> = listOf(object : Section {
                         override val type: Section.Type = Section.Type.VERSE
                         override val number: Int = 3
@@ -43,13 +43,13 @@ class HtmlAllSongsTest {
             <body>
 
             <h1>Spevník „name“</h1>
-            <h2>č. 1 - First Song</h2>
+            <h2>First Song (2)</h2>
             <h4>Sloha 3</h4>
             <p>line1</p>
             <p>line2</p>
             <p>line3</p>
             <p>line4</p>
-            <h2>č. 2 - Second Song</h2>
+            <h2>Second Song (1)</h2>
             <h4>Refrén</h4>
             <p>line5</p>
             <p>line6</p>
