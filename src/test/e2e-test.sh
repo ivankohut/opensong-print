@@ -1,6 +1,6 @@
 #!/bin/bash
 
-$(cd ../../ && ./gradlew shadowJar)
+(cd ../../ && ./gradlew -q shadowJar)
 HYMNBOOK_DIR=../../build/e2e-test/hymnbook
 mkdir --parents "$HYMNBOOK_DIR"
 cp song2.xml "$HYMNBOOK_DIR/song2"
